@@ -1,0 +1,275 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	--radius: 0.75rem;
+	/* ESPHome blue (#03a9f4) as primary */
+	--primary: oklch(0.683 0.161 220.6);
+	--primary-foreground: oklch(1 0 0);
+	/* Slate-based neutrals (cool-tinted, like HA) */
+	--background: oklch(0.984 0.003 247.9);
+	--foreground: oklch(0.225 0.027 255.3);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.225 0.027 255.3);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.225 0.027 255.3);
+	--secondary: oklch(0.944 0.01 247.9);
+	--secondary-foreground: oklch(0.3 0.027 255.3);
+	--muted: oklch(0.944 0.01 247.9);
+	--muted-foreground: oklch(0.554 0.025 248);
+	--accent: oklch(0.944 0.01 247.9);
+	--accent-foreground: oklch(0.225 0.027 255.3);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.898 0.013 247.8);
+	--input: oklch(0.898 0.013 247.8);
+	--ring: oklch(0.683 0.161 220.6);
+	/* Semantic status tokens */
+	--success: oklch(0.657 0.158 145);
+	--success-foreground: oklch(1 0 0);
+	--warning: oklch(0.75 0.17 60);
+	--warning-foreground: oklch(1 0 0);
+	/* Charts */
+	--chart-1: oklch(0.683 0.161 220.6);
+	--chart-2: oklch(0.657 0.158 145);
+	--chart-3: oklch(0.75 0.17 60);
+	--chart-4: oklch(0.577 0.245 27.325);
+	--chart-5: oklch(0.627 0.265 303.9);
+	/* Sidebar */
+	--sidebar: oklch(1 0 0);
+	--sidebar-foreground: oklch(0.225 0.027 255.3);
+	--sidebar-primary: oklch(0.683 0.161 220.6);
+	--sidebar-primary-foreground: oklch(1 0 0);
+	--sidebar-accent: oklch(0.944 0.01 247.9);
+	--sidebar-accent-foreground: oklch(0.225 0.027 255.3);
+	--sidebar-border: oklch(0.898 0.013 247.8);
+	--sidebar-ring: oklch(0.683 0.161 220.6);
+}
+
+.dark {
+	--primary: oklch(0.683 0.161 220.6);
+	--primary-foreground: oklch(1 0 0);
+	--background: oklch(0.13 0.02 255.3);
+	--foreground: oklch(0.96 0.005 247.9);
+	--card: oklch(0.19 0.022 255.3);
+	--card-foreground: oklch(0.96 0.005 247.9);
+	--popover: oklch(0.19 0.022 255.3);
+	--popover-foreground: oklch(0.96 0.005 247.9);
+	--secondary: oklch(0.255 0.022 255.3);
+	--secondary-foreground: oklch(0.96 0.005 247.9);
+	--muted: oklch(0.255 0.022 255.3);
+	--muted-foreground: oklch(0.7 0.02 248);
+	--accent: oklch(0.255 0.022 255.3);
+	--accent-foreground: oklch(0.96 0.005 247.9);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 12%);
+	--ring: oklch(0.683 0.161 220.6);
+	--success: oklch(0.72 0.158 145);
+	--success-foreground: oklch(1 0 0);
+	--warning: oklch(0.8 0.17 60);
+	--warning-foreground: oklch(0.2 0 0);
+	--chart-1: oklch(0.683 0.161 220.6);
+	--chart-2: oklch(0.72 0.158 145);
+	--chart-3: oklch(0.8 0.17 60);
+	--chart-4: oklch(0.704 0.191 22.216);
+	--chart-5: oklch(0.627 0.265 303.9);
+	--sidebar: oklch(0.19 0.022 255.3);
+	--sidebar-foreground: oklch(0.96 0.005 247.9);
+	--sidebar-primary: oklch(0.683 0.161 220.6);
+	--sidebar-primary-foreground: oklch(1 0 0);
+	--sidebar-accent: oklch(0.255 0.022 255.3);
+	--sidebar-accent-foreground: oklch(0.96 0.005 247.9);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.683 0.161 220.6);
+}
+
+@theme inline {
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	/*
+	 * Global polish — inspired by HA frontend, framework-agnostic.
+	 * These work with any shadcn setup without touching component files.
+	 */
+
+	html {
+		@apply bg-background;
+
+		/* Font smoothing (HA: typography.globals.ts)
+		 * Subpixel rendering looks blurry on retina — antialiased is crisper */
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+
+		/* Smooth anchor scrolling, overridden for reduced-motion below */
+		scroll-behavior: smooth;
+
+		/* Prevent overscroll bounce / pull-to-refresh on mobile
+		 * (HA: main window has no elastic overscroll) */
+		overscroll-behavior: none;
+
+		/* Thin scrollbars (HA: main.globals.ts + styles.ts haStyleScrollbar)
+		 * Standard property for Firefox/modern browsers */
+		scrollbar-width: thin;
+		scrollbar-color: var(--scrollbar-thumb) transparent;
+
+		/* Scrollbar thumb color token — adapts to light/dark */
+		--scrollbar-thumb: oklch(0.75 0 0 / 40%);
+	}
+	.dark {
+		--scrollbar-thumb: oklch(0.55 0 0 / 40%);
+	}
+
+	/* Webkit scrollbar styling (HA: main.globals.ts) */
+	::-webkit-scrollbar {
+		width: 0.4rem;
+		height: 0.4rem;
+	}
+	::-webkit-scrollbar-thumb {
+		border-radius: 9999px;
+		background: var(--scrollbar-thumb);
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: oklch(0.55 0 0 / 55%);
+	}
+	.dark ::-webkit-scrollbar-thumb:hover {
+		background: oklch(0.65 0 0 / 55%);
+	}
+
+	/* Selection color — use primary for brand consistency */
+	::selection {
+		background: var(--selection, oklch(0.683 0.161 220.6 / 25%));
+		color: var(--foreground);
+	}
+	.dark ::selection {
+		background: var(--selection, oklch(0.683 0.161 220.6 / 30%));
+	}
+
+	body {
+		@apply bg-background text-foreground;
+		font-family: 'Figtree', system-ui, sans-serif;
+
+		/* Prevent mobile tap highlight flash (HA control components) */
+		-webkit-tap-highlight-color: transparent;
+
+		/* Prevent text size inflation on mobile orientation change */
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+
+		/* Better word wrapping for long content */
+		overflow-wrap: break-word;
+	}
+
+	/* Balanced text wrapping on headings — prevents orphaned words */
+	h1,
+	h2,
+	h3,
+	h4 {
+		text-wrap: balance;
+	}
+
+	/* Prettier wrapping for body text */
+	p {
+		text-wrap: pretty;
+	}
+
+	code,
+	kbd,
+	samp,
+	pre,
+	.font-mono {
+		font-family: 'IBM Plex Mono', ui-monospace, monospace;
+	}
+
+	/* Consistent tab rendering in code blocks */
+	pre,
+	code {
+		tab-size: 4;
+	}
+
+	/* Focus-visible only — hide focus rings for mouse/touch users,
+	 * show them for keyboard navigation (HA: all interactive elements
+	 * use :focus-visible, never bare :focus) */
+	:focus:not(:focus-visible) {
+		outline: none;
+	}
+
+	/* Responsive images by default */
+	img,
+	svg,
+	video {
+		max-width: 100%;
+		height: auto;
+	}
+
+	/* Remove 300ms tap delay on touch devices
+	 * (HA: touch-action: manipulation on interactive surfaces) */
+	a,
+	button,
+	[role='button'],
+	input,
+	select,
+	textarea {
+		touch-action: manipulation;
+	}
+
+	/* Reduced motion (HA: core.globals.ts @media prefers-reduced-motion)
+	 * HA sets all animation durations to 1ms. We disable transitions
+	 * and animations globally for users who prefer it. */
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 1ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 1ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
